@@ -1,0 +1,51 @@
+# Webs and Apps
+
+Websites and web applications built for client projects.
+
+## Projects
+
+| Project | Description | Stack |
+|---|---|---|
+| [`software-company-website`](./software-company-website) | Professional website for a software development business, built for an Upwork job | Next.js 16 · TypeScript · Tailwind CSS 4 · Framer Motion |
+
+---
+
+## Software Company Website: Upwork job
+
+This project was built for the following Upwork job posting:
+
+> I need a web developer to create a professional website for my software business. The site should be clean, modern, and easy to navigate, with clear sections for services, features, and contact information. I'm looking for someone who can build a polished online presence that reflects my business and helps attract potential clients. Please share examples of similar projects and your approach to designing and developing a user-friendly website.
+
+### How the build meets the brief
+
+- **Clean, modern design.** A dark theme with a consistent design system (colours, type and spacing). All illustrations are custom SVG, with no stock images.
+- **Easy to navigate.** A sticky navbar highlights the section in view, the mobile menu works fully, and anchor links scroll smoothly.
+- **Clear sections:**
+  - Hero
+  - About
+  - Services (8 services, each with its own detail page)
+  - Technology stack
+  - Portfolio
+  - Why choose us
+  - Process
+  - Testimonials
+  - Contact
+- **Contact information and lead capture.**
+  - The contact form checks input in the browser and again on the server.
+  - It has spam and rate-limit protection.
+  - Inquiries go to email (Resend) or a Supabase database.
+- **Built to attract clients.**
+  - SEO: page metadata, Open Graph sharing previews, sitemap, robots.txt and structured data.
+  - Performance: every page is pre-rendered, and the graphics are SVG instead of heavy images.
+  - Accessibility: keyboard navigation and screen-reader support, with reduced-motion support for animations.
+
+### My approach
+
+1. **Discovery.** Understand the business, its audience and its goals.
+2. **Design system.** Set colours, typography and components before building any pages.
+3. **Section architecture.** Give every section one job, ordered to take a visitor from interest to inquiry.
+4. **Component build.** Write modular, reusable, typed React components and keep content in data files, so the site is easy to edit.
+5. **Responsive pass.** Adapt layouts for phones, tablets and desktops instead of shrinking the desktop layout.
+6. **QA.** Production build, form and API tests, and browser screenshots at desktop and mobile sizes.
+
+See [`software-company-website/README.md`](./software-company-website/README.md) for setup and deployment.
