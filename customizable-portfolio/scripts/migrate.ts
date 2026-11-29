@@ -1,13 +1,11 @@
 import "dotenv/config";
-import { drizzle } from "drizzle-orm/node-postgres";
-import { migrate } from "drizzle-orm/node-postgres/migrator";
-import { Pool } from "pg";
+import { connect } from "../src/db/connect";
 
 async function main() {
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-  await migrate(drizzle(pool), { migrationsFolder: "./drizzle" });
-  await pool.end();
-  console.log("Database is up to date.");
+  const c = connect();
+  await c.migrate();
+  await c.close();
+  console.log(`Database is up to date (${c.kind === "pglite" ? "embedded PGlite" : "PostgreSQL"}).`);
 }
 main().catch((e) => {
   console.error(e);

@@ -5,14 +5,13 @@
 import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
+import { connect } from "../src/db/connect";
 import * as s from "../src/db/schema";
 import { DEFAULT_APPEARANCE } from "../src/lib/appearance";
 
 async function main() {
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-  const db = drizzle(pool, { schema: s });
+  const conn = connect();
+  const db = conn.db;
   const email = "demo@foliocraft.app";
   await db.delete(s.users).where(eq(s.users.email, email));
 
@@ -61,7 +60,7 @@ async function main() {
     { userId, platform: "Website", url: "https://example.com", position: 2 },
   ]);
 
-  await pool.end();
+  await conn.close();
   console.log("Seeded demo account: demo@foliocraft.app / Demo12345 → /demo");
 }
 

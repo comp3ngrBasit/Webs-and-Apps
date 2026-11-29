@@ -15,9 +15,13 @@ Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS · Framer Moti
 
 ## Getting started
 
+**Quickest (Windows):** double-click `start-local.bat`. It installs packages, creates a local database (embedded PostgreSQL via PGlite, nothing else to install), adds a demo account, builds the app and opens http://localhost:3000.
+
+**Any OS, manually:**
+
 ```bash
-cp .env.example .env            # then edit DATABASE_URL, APP_URL, SESSION_SECRET
-docker compose up -d            # optional: local Postgres on :5432
+cp .env.example .env            # DATABASE_URL="pglite:./.data/db" needs no database server
+docker compose up -d            # optional: real Postgres on :5432 instead
 npm install
 npm run db:migrate              # applies SQL migrations in ./drizzle
 npm run db:seed                 # optional: demo@foliocraft.app / Demo12345 → /demo

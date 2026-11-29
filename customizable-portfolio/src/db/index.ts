@@ -1,17 +1,10 @@
-import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
+import { connect } from "./connect";
 import * as schema from "./schema";
 
-const globalForDb = globalThis as unknown as { pool?: Pool };
+const g = globalThis as unknown as { fcConn?: ReturnType<typeof connect> };
+// Reuse one connection across hot reloads in development.
+const conn = g.fcConn ?? connect();
+if (process.env.NODE_ENV !== "production") g.fcConn = conn;
 
-const pool =
-  globalForDb.pool ??
-  new Pool({
-    connectionString: process.env.DATABASE_URL,
-    max: Number(process.env.DATABASE_POOL_SIZE ?? 10),
-    ssl: process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: false } : undefined,
-  });
-if (process.env.NODE_ENV !== "production") globalForDb.pool = pool;
-
-export const db = drizzle(pool, { schema });
+export const db = conn.db;
 export { schema };
