@@ -1,0 +1,167 @@
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/inter";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────── Dark · Black & Yellow ─────────────── */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: 10 10 10;           /* #0A0A0A */
+  --c-bg-2: 20 20 20;         /* #141414 */
+  --c-card: 28 28 28;         /* #1C1C1C */
+  --c-elevated: 36 36 36;
+  --c-accent: 255 214 0;      /* #FFD600 */
+  --c-accent-2: 234 179 8;    /* #EAB308 */
+  --c-accent-ink: 255 214 0;
+  --c-on-accent: 10 10 10;
+  --c-text: 255 255 255;
+  --c-muted: 163 163 163;     /* #A3A3A3 */
+  --c-border: 48 48 48;       /* #303030 */
+  --c-danger: 255 99 88;
+  --c-success: 94 214 141;
+
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-body: "Manrope Variable", system-ui, sans-serif;
+  --display-weight: 650;
+  --display-tracking: -0.035em;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 22px;
+
+  --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 18px 40px -24px rgb(0 0 0 / 0.9);
+  --shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 28px 60px -28px rgb(0 0 0 / 1);
+  --shadow-glow: 0 0 0 1px rgb(var(--c-accent) / 0.45), 0 10px 36px -10px rgb(var(--c-accent) / 0.45);
+  --selection: rgb(255 214 0 / 0.3);
+}
+
+/* ─────────────── Light · White & Wood ─────────────── */
+[data-theme="light"] {
+  color-scheme: light;
+  --c-bg: 250 249 246;        /* #FAF9F6 */
+  --c-bg-2: 255 255 255;      /* #FFFFFF */
+  --c-card: 241 237 229;      /* #F1EDE5 */
+  --c-elevated: 255 255 255;
+  --c-accent: 166 124 82;     /* #A67C52 */
+  --c-accent-2: 193 154 107;  /* #C19A6B */
+  --c-accent-ink: 112 84 62;  /* #70543E */
+  --c-on-accent: 255 255 255;
+  --c-text: 41 37 31;         /* #29251F */
+  --c-muted: 119 112 100;     /* #777064 */
+  --c-border: 228 221 209;    /* #E4DDD1 */
+  --c-danger: 178 58 46;
+  --c-success: 61 122 79;
+
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-body: "Manrope Variable", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.02em;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+
+  --shadow-card: 0 1px 2px rgb(112 84 62 / 0.06), 0 14px 34px -20px rgb(112 84 62 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(112 84 62 / 0.06), 0 26px 50px -24px rgb(112 84 62 / 0.38);
+  --shadow-glow: 0 0 0 1px rgb(var(--c-accent) / 0.4), 0 12px 30px -14px rgb(var(--c-accent) / 0.55);
+  --selection: rgb(193 154 107 / 0.35);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-bg text-fg font-body antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--selection);
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+  }
+  [data-theme="light"] h1,
+  [data-theme="light"] h2,
+  [data-theme="light"] .font-display {
+    font-variation-settings: "SOFT" 60, "opsz" 96;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-accent));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  input, textarea, select { font: inherit; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 h-10 text-sm font-semibold transition-[background,box-shadow,color,transform] duration-200 disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    @apply btn bg-accent text-on-accent hover:shadow-glow;
+  }
+  .btn-secondary {
+    @apply btn bg-card text-fg border border-line hover:border-fg/25;
+  }
+  .btn-ghost {
+    @apply btn text-muted hover:text-fg hover:bg-card;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:opacity-90;
+  }
+  .btn-sm { @apply h-8 px-3 text-xs; }
+  .btn-lg { @apply h-12 px-6 text-base; }
+  .icon-btn {
+    @apply inline-flex items-center justify-center h-9 w-9 rounded-sm text-muted hover:text-fg hover:bg-card transition-colors;
+  }
+
+  .field-label { @apply block text-sm font-medium text-fg mb-1.5; }
+  .field-hint { @apply mt-1.5 text-xs text-muted; }
+  .field-error { @apply mt-1.5 text-xs text-danger; }
+  .input {
+    @apply w-full rounded-sm border border-line bg-bg-2 px-3 h-10 text-sm text-fg placeholder:text-muted/70 transition-[border,box-shadow] outline-none;
+  }
+  .input:focus { border-color: rgb(var(--c-accent)); box-shadow: 0 0 0 3px rgb(var(--c-accent) / 0.18); }
+  textarea.input { @apply h-auto py-2.5 leading-relaxed; }
+  .input[aria-invalid="true"] { border-color: rgb(var(--c-danger)); }
+
+  .surface { @apply bg-card border border-line rounded-lg shadow-card; }
+  [data-theme="light"] .surface { @apply border-transparent; }
+  .panel { @apply bg-bg-2 border border-line rounded-lg; }
+
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-0.5 text-xs text-muted; }
+  .chip-accent { @apply inline-flex items-center gap-1 rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-medium text-accent-ink; }
+
+  .link { @apply text-accent-ink underline decoration-accent/40 underline-offset-4 hover:decoration-accent; }
+  .prose-body { @apply text-[15px] leading-[1.75] text-fg/85 whitespace-pre-line max-w-prose; }
+
+  .skeleton { @apply relative overflow-hidden bg-card rounded-sm; }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background: linear-gradient(90deg, transparent, rgb(var(--c-text) / 0.06), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

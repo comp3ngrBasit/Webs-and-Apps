@@ -7,6 +7,7 @@ Websites and web applications built for client projects.
 | Project | Description | Stack |
 |---|---|---|
 | [`software-company-website`](./software-company-website) | Professional website for a software development business, built for an Upwork job | Next.js 16 · TypeScript · Tailwind CSS 4 · Framer Motion |
+| [`customizable-portfolio`](./customizable-portfolio) | FolioCraft: a portfolio builder where users create, customize and publish their own portfolio site | Next.js 15 · TypeScript · Tailwind CSS · Drizzle ORM · PostgreSQL |
 
 ---
 
@@ -49,3 +50,18 @@ This project was built for the following Upwork job posting:
 6. **QA.** Production build, form and API tests, and browser screenshots at desktop and mobile sizes.
 
 See [`software-company-website/README.md`](./software-company-website/README.md) for setup and deployment.
+
+---
+
+## Customizable Portfolio (FolioCraft)
+
+A full-stack SaaS app that lets anyone build a professional portfolio without code, then share it at `/username`.
+
+- **Accounts.** Registration, login, password reset and email verification. Each user's data is private to them.
+- **Dashboard.** Manage your profile, projects, skills, experience, education, certifications and social links. Projects support image galleries, drag-and-drop ordering, search, duplicates and drafts.
+- **Two complete themes.** Black & Yellow (dark) and White & Wood (light), each with its own typography and styling.
+- **Live appearance editor.** Choose the theme, layout, accent color, fonts, and section order and visibility, with a desktop, tablet and mobile preview. Changes go live only when you publish.
+- **Public portfolio and project pages.** SEO-ready, with view analytics.
+- **Tested.** An 85-check end-to-end API test suite, including checks that users can't access each other's data.
+
+See [`customizable-portfolio/README.md`](./customizable-portfolio/README.md) for setup and deployment.
