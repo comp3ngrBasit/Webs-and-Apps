@@ -1,6 +1,18 @@
-# Webs and Apps
+<div align="center">
 
-Websites and web applications built for client projects.
+# Client Web Applications
+
+**Production-ready websites and full-stack SaaS apps built with Next.js, TypeScript and PostgreSQL.**
+
+![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Drizzle](https://img.shields.io/badge/Drizzle_ORM-C5F74F?logo=drizzle&logoColor=black)
+
+</div>
+
+Websites and web applications built for freelance client briefs (Upwork). Client names and private details are not included.
 
 ## Projects
 
