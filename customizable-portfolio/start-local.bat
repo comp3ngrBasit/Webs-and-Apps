@@ -25,7 +25,7 @@ if not exist ".env" (
   >> ".env" echo SESSION_SECRET="local-%RANDOM%%RANDOM%%RANDOM%%RANDOM%-%RANDOM%%RANDOM%%RANDOM%"
 )
 
-if not exist "node_modules" (
+if not exist "node_modules\.package-lock.json" (
   echo  Installing packages - the first run takes a few minutes...
   call npm install --no-audit --no-fund
   if errorlevel 1 goto :fail
@@ -61,5 +61,6 @@ goto :eof
 :fail
 echo.
 echo  Something went wrong - see the messages above.
+echo  Tip: check your internet connection, then double-click start-local again.
 pause
 exit /b 1
