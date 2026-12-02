@@ -30,6 +30,12 @@ npm run dev                     # http://localhost:3000
 
 Production: `npm run build && npm start`.
 
+### Deploying
+
+- **Docker (any VPS or container host):** `docker build -t foliocraft .`, then `docker run -p 3000:3000 --env-file .env -v foliocraft-uploads:/app/uploads foliocraft`. The container applies database migrations on start. Point `DATABASE_URL` at a managed PostgreSQL server and set `APP_URL` to your https domain.
+- **Node host:** `npm ci && npm run build && npm run db:migrate && npm start`.
+- **Vercel or another serverless host:** use managed PostgreSQL plus Cloudinary or Supabase for uploads, because there's no persistent disk.
+
 ### Email
 
 When `SMTP_*` isn't set, verification and password-reset links are **printed to the server log**, which is fine for development. In production, set the SMTP variables to use any provider (Resend, Postmark, SES, Mailgun…).
