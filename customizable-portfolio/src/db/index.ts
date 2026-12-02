@@ -1,10 +1,24 @@
-import { connect } from "./connect";
+import { connect, type DB } from "./connect";
 import * as schema from "./schema";
 
 const g = globalThis as unknown as { fcConn?: ReturnType<typeof connect> };
-// Reuse one connection across hot reloads in development.
-const conn = g.fcConn ?? connect();
-if (process.env.NODE_ENV !== "production") g.fcConn = conn;
 
-export const db = conn.db;
+/**
+ * The connection opens on first use, not at import time. This matters for the embedded
+ * PGlite database: `next build` imports server modules in several worker processes at once,
+ * and opening the same database folder from all of them fails (notably on Windows).
+ */
+function conn() {
+  g.fcConn ??= connect();
+  return g.fcConn;
+}
+
+export const db: DB = new Proxy({} as DB, {
+  get(_target, prop) {
+    const real = conn().db as unknown as Record<string | symbol, unknown>;
+    const value = real[prop];
+    return typeof value === "function" ? (value as (...a: unknown[]) => unknown).bind(real) : value;
+  },
+});
+
 export { schema };
